@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Continuum Research & Development | Climate Intelligence</title>
+  <meta name="description"
+    content="Continuum Research & Development Pvt Ltd — premium climate intelligence, DMMRV, carbon exchange, and enterprise sustainability systems." />
+
+  <!-- Professional Font Stack: DM Serif Display + Plus Jakarta Sans -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['DM Serif Display', 'serif'],
+            body: ['Plus Jakarta Sans', 'sans-serif']
+          },
+          colors: {
+            navy: '#1B3F7A',
+            navyDk: '#0F2349',
+            blue: '#2B6CB0',
+            blueL: '#EFF6FF',
+            green: '#22C55E',
+            greenDk: '#16A34A',
+            greenL: '#F0FDF4',
+            slate: '#1E293B',
+            muted: '#64748B',
+            border: '#E2E8F0',
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/framer-motion@11.11.17/dist/framer-motion.js"></script>
+
+  <style>
+    :root {
+      --navy: #1B3F7A;
+      --navyDk: #0F2349;
+      --blue: #2B6CB0;
+      --blueL: #EFF6FF;
+      --green: #22C55E;
+      --greenDk: #16A34A;
+      --greenL: #F0FDF4;
+      --slate: #1E293B;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --page-bg: #F8FAFC;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--page-bg);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--slate);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    p {
+      line-height: 1.75;
+    }
+
+    /* ── NAV ── */
+    .nav-glass {
+      background: rgba(15, 35, 73, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* ── HERO ── */
+    .cinematic {
+      position: relative;
+      isolation: isolate;
+      overflow: clip;
+    }
+
+    .bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -3;
+      opacity: 0;
+      filter: brightness(0.55) contrast(1.1) saturate(0.9);
+      transform: scale(1.04);
+      will-change: transform, opacity;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background: linear-gradient(135deg, rgba(11, 27, 61, 0.82) 0%, rgba(15, 35, 73, 0.60) 50%, rgba(22, 163, 74, 0.12) 100%);
+    }
+
+    .hero-title {
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      text-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(12px);
+      border-radius: 9999px;
+      padding: 6px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .metric-float {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 16px;
+      padding: 20px 24px;
+      will-change: transform;
+    }
+
+    /* ── SECTION COMMON ── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+
+    .section-label-blue {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+
+    /* ── LIGHT SECTIONS ── */
+    .light-section {
+      background: #fff;
+      color: var(--slate);
+    }
+
+    .tinted-section {
+      background: var(--greenL);
+      color: var(--slate);
+    }
+
+    .blue-tint-section {
+      background: var(--blueL);
+      color: var(--slate);
+    }
+
+    /* ── DARK SECTIONS ── */
+    .dark-section {
+      background: var(--navyDk);
+      color: #fff;
+    }
+
+    .navy-section {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    /* ── CARDS ── */
+    .card-light {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .card-light:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 56px -12px rgba(27, 63, 122, 0.12);
+      border-color: rgba(43, 108, 176, 0.25);
+    }
+
+    .card-dark {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 20px;
+      transition: all 0.35s ease;
+    }
+
+    .card-dark:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(34, 197, 94, 0.35);
+      transform: translateY(-4px);
+    }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 14px 28px;
+      border-radius: 9999px;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 20px rgba(34, 197, 94, 0.30);
+    }
+
+    .btn-primary:hover {
+      background: var(--greenDk);
+      transform: scale(1.03);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 14px 28px;
+      border-radius: 9999px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: scale(1.02);
+    }
+
+    .btn-navy {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 14px 28px;
+      border-radius: 9999px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-navy:hover {
+      background: var(--navyDk);
+      transform: scale(1.02);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--slate);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 13px 28px;
+      border-radius: 9999px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    /* ── REVEALS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── PARALLAX ── */
+    .parallax-window {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .parallax-img-container {
+      position: absolute;
+      top: -18%;
+      left: 0;
+      width: 100%;
+      height: 136%;
+      will-change: transform;
+      transform: translate3d(0, var(--parallax-y, 0px), 0);
+    }
+
+    /* ── TICKER ── */
+    .ticker-track {
+      white-space: nowrap;
+      display: inline-block;
+      animation: ticker 28s linear infinite;
+    }
+
+    @keyframes ticker {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    /* ── STEP PILLS ── */
+    .step-pill-green {
+      font-size: 11px;
+      font-weight: 700;
+      font-family: monospace;
+      background: rgba(34, 197, 94, 0.12);
+      color: var(--greenDk);
+      padding: 4px 14px;
+      border-radius: 9999px;
+      display: inline-block;
+    }
+
+    .step-pill-blue {
+      font-size: 11px;
+      font-weight: 700;
+      font-family: monospace;
+      background: rgba(43, 108, 176, 0.12);
+      color: var(--blue);
+      padding: 4px 14px;
+      border-radius: 9999px;
+      display: inline-block;
+    }
+
+    /* ── ICON CIRCLE ── */
+    .icon-circle-blue {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(43, 108, 176, 0.10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .icon-circle-green {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(34, 197, 94, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--greenDk);
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    /* ── TESTIMONIAL ── */
+    .testimonial-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navyDk);
+      color: #fff;
+    }
+
+    /* ── HERO CAPTION ── */
+    .hero-caption-title {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      transition: opacity 260ms ease;
+    }
+
+    .hero-caption-text {
+      color: rgba(255, 255, 255, 0.70);
+      font-size: 15px;
+      line-height: 1.6;
+      transition: opacity 260ms ease;
+    }
+
+    /* ── HERO IMAGE GRID (replaces video on sections) ── */
+    .img-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .img-grid-2 img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .img-grid-2 img:hover {
+      transform: scale(1.04);
+    }
+
+    /* ── ABOUT IMAGE MOSAIC ── */
+    .mosaic {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      grid-template-rows: 260px 200px;
+      gap: 12px;
+    }
+
+    .mosaic-tall {
+      grid-row: span 2;
+    }
+
+    .mosaic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .mosaic {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+
+      .mosaic-tall {
+        grid-row: span 1;
+      }
+    }
+  </style>
+</head>
+
+<body class="antialiased">
+
+  <!-- ═══════════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════════ -->
+  <header class="fixed left-0 right-0 z-50 px-4 md:px-8 top-5">
+    <div id="navWrap" class="nav-glass mx-auto max-w-7xl rounded-2xl px-6 py-4 transition-all duration-300">
+      <div class="flex items-center justify-between gap-6">
+        <a href="#home"
+          class="flex items-center gap-3 shrink-0 bg-white/95 px-4 py-2 rounded-xl hover:opacity-90 transition">
+          <img src="https://continuumrsearch.com/wp-content/uploads/2021/09/Original-on-Transparent.png"
+            alt="Continuum Research" class="h-7 w-auto object-contain" loading="eager" />
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-white/75">
+          <a class="px-4 py-2 rounded-xl hover:text-white hover:bg-white/10 transition" href="#home">Home</a>
+          <a class="px-4 py-2 rounded-xl hover:text-white hover:bg-white/10 transition" href="#about">About</a>
+          <a class="px-4 py-2 rounded-xl hover:text-white hover:bg-white/10 transition" href="#products">Products</a>
+          <a class="px-4 py-2 rounded-xl hover:text-white hover:bg-white/10 transition" href="#dmmrv">DMMRV</a>
+          <a class="px-4 py-2 rounded-xl hover:text-white hover:bg-white/10 transition"
+            href="#intelligence">EarthGPT</a>
+          <a class="px-4 py-2 rounded-xl hover:text-white hover:bg-white/10 transition" href="#news">Projects</a>
+          <a class="px-4 py-2 rounded-xl hover:text-white hover:bg-white/10 transition" href="#contact">Contact</a>
+        </nav>
+
+        <a href="#contact" class="hidden lg:inline-flex btn-primary text-sm">Book Consultation &rarr;</a>
+
+        <button id="menuBtn"
+          class="lg:hidden h-10 w-10 rounded-xl grid place-items-center text-white border border-white/20 bg-white/10"
+          aria-label="Toggle menu" aria-expanded="false">
+          <div class="space-y-1.5 pointer-events-none">
+            <span class="block h-0.5 w-5 bg-white"></span>
+            <span class="block h-0.5 w-5 bg-white"></span>
+            <span class="block h-0.5 w-5 bg-white"></span>
+          </div>
+        </button>
+      </div>
+
+      <div id="mobileMenu"
+        class="lg:hidden mt-4 hidden bg-navyDk/95 border border-white/10 rounded-2xl p-4 space-y-1.5 text-sm">
+        <a class="block px-4 py-2.5 rounded-xl text-white/80 hover:bg-white/10 hover:text-white" href="#home">Home</a>
+        <a class="block px-4 py-2.5 rounded-xl text-white/80 hover:bg-white/10 hover:text-white" href="#about">About</a>
+        <a class="block px-4 py-2.5 rounded-xl text-white/80 hover:bg-white/10 hover:text-white"
+          href="#products">Products</a>
+        <a class="block px-4 py-2.5 rounded-xl text-white/80 hover:bg-white/10 hover:text-white" href="#dmmrv">DMMRV</a>
+        <a class="block px-4 py-2.5 rounded-xl text-white/80 hover:bg-white/10 hover:text-white"
+          href="#intelligence">EarthGPT</a>
+        <a class="block px-4 py-2.5 rounded-xl text-white/80 hover:bg-white/10 hover:text-white"
+          href="#news">Projects</a>
+        <a class="block px-4 py-2.5 rounded-xl text-white/80 hover:bg-white/10 hover:text-white"
+          href="#contact">Contact</a>
+        <a href="#contact" class="mt-3 block btn-primary text-center text-sm">Book Consultation</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ═══════════════════════════════════════════
+         HERO
+    ═══════════════════════════════════════════ -->
+    <section id="home" class="cinematic min-h-screen flex items-center pt-36 pb-24 px-6 md:px-12"
+      style="background: var(--navyDk);">
+      <!-- Hero video (video 10 = hero-10.mp4, no dropdown) -->
+      <video id="heroVideo" class="bg-video fading-video" data-src="hero-10.mp4" muted playsinline
+        preload="auto"></video>
+      <div class="hero-overlay"></div>
+
+      <div class="max-w-7xl mx-auto w-full relative z-20 grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 max-w-2xl">
+          <div class="hero-badge reveal">
+            <span class="h-2 w-2 rounded-full bg-green-400 animate-pulse"></span>
+            Climate Intelligence Platform
+          </div>
+
+          <h1 class="reveal font-heading hero-title text-[clamp(2.6rem,6.5vw,5.5rem)] text-white mt-5"
+            style="transition-delay: 100ms;">
+            Engineering<br>the Future of<br>
+            <span style="color: #22C55E;">Sustainability</span>
+          </h1>
+
+          <p class="reveal mt-5 text-base md:text-lg text-white/75 font-light max-w-lg"
+            style="transition-delay: 200ms;">
+            Empowering businesses committed toward carbon neutrality through advanced climate intelligence, carbon
+            trading systems, and digital MRV infrastructure.
+          </p>
+
+          <div class="reveal mt-5" style="min-height:72px; transition-delay: 240ms;">
+            <p id="heroCaptionTitle" class="hero-caption-title">GHG Mitigation and Sustainability</p>
+            <p id="heroCaptionText" class="hero-caption-text mt-1">Reduce your carbon footprint and increase
+              sustainability in order to mitigate climate impact.</p>
+          </div>
+
+          <div class="reveal mt-7 flex flex-wrap items-center gap-3" style="transition-delay: 300ms;">
+            <a href="#products" class="btn-primary">Explore Platform &rarr;</a>
+            <a href="#about" class="btn-ghost">Watch Vision &#9654;</a>
+          </div>
+        </div>
+
+        <!-- Floating metric cards -->
+        <div class="hidden lg:block lg:col-span-5 relative h-[480px]">
+          <div class="metric-float w-52" data-float="15" style="top:8%; right:8%;">
+            <p class="text-xs font-bold uppercase tracking-wider text-white/50">Carbon Intelligence</p>
+            <p class="text-4xl font-bold mt-2" style="color:#22C55E;">12M+</p>
+          </div>
+          <div class="metric-float w-52" data-float="25" style="top:44%; left:0%;">
+            <p class="text-xs font-bold uppercase tracking-wider text-white/50">DMMRV Automation</p>
+            <p class="text-4xl font-bold mt-2" style="color:#93C5FD;">420+</p>
+          </div>
+          <div class="metric-float w-52" data-float="20" style="bottom:10%; right:4%;">
+            <p class="text-xs font-bold uppercase tracking-wider text-white/50">Carbon Trading</p>
+            <p class="text-4xl font-bold mt-2 text-white">98%</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         ABOUT
+    ═══════════════════════════════════════════ -->
+    <section id="about" class="light-section py-32 px-6 md:px-12">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-12 gap-10 items-start pb-16 border-b" style="border-color: var(--border);">
+          <div class="lg:col-span-5 reveal">
+            <p class="section-label-blue mb-4">Vision Architecture</p>
+            <h2 class="font-heading text-[clamp(2.4rem,5vw,4.8rem)] leading-[0.95]" style="color: var(--navy);">Making
+              The World A Better Place</h2>
+          </div>
+          <div class="lg:col-span-7 reveal text-lg md:text-xl font-light leading-relaxed pt-2"
+            style="color: var(--muted); transition-delay: 100ms;">
+            Continuum Research &amp; Development Pvt Ltd enables enterprise transitions to carbon neutrality by
+            combining sustainability intelligence, digital transformation, and climate mitigation systems. Our platform
+            approach integrates advanced analytics, digital MRV infrastructure, and strategic advisory to help
+            organizations measure emissions, optimize reduction pathways, and meet complex climate compliance mandates
+            with confidence.
+          </div>
+        </div>
+
+        <!-- Image mosaic — sustainable energy visuals -->
+        <div class="mt-16 reveal">
+          <div class="mosaic">
+            <div class="mosaic-tall">
+              <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=900&auto=format&fit=crop&q=80"
+                alt="Solar panel field at sunrise" style="height:100%; border-radius:20px;" />
+            </div>
+            <div>
+              <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=900&auto=format&fit=crop&q=80"
+                alt="Wind turbines at sea" />
+            </div>
+            <div>
+              <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=900&auto=format&fit=crop&q=80"
+                alt="Electric vehicle charging" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento micro-metrics -->
+        <div class="mt-14 reveal">
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="card-light p-8">
+              <p class="text-xs uppercase tracking-wider font-semibold" style="color:var(--muted);">Global
+                Sustainability</p>
+              <h4 class="text-xl font-bold mt-3" style="color:var(--navy);">Enterprise Ready</h4>
+            </div>
+            <div class="card-light p-8">
+              <p class="text-xs uppercase tracking-wider font-semibold" style="color:var(--muted);">Carbon Credits</p>
+              <h4 class="text-xl font-bold mt-3" style="color:var(--blue);">Verified Assets</h4>
+            </div>
+            <div class="card-light p-8">
+              <p class="text-xs uppercase tracking-wider font-semibold" style="color:var(--muted);">EV Infrastructure
+              </p>
+              <h4 class="text-xl font-bold mt-3" style="color:var(--greenDk);">Scalable Systems</h4>
+            </div>
+            <div class="card-light p-8">
+              <p class="text-xs uppercase tracking-wider font-semibold" style="color:var(--muted);">Climate Compliance
+              </p>
+              <h4 class="text-xl font-bold mt-3" style="color:var(--navy);">Audit Traceable</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         PRODUCTS
+    ═══════════════════════════════════════════ -->
+    <section id="products" class="dark-section py-32 px-6 md:px-12 relative overflow-hidden">
+      <!-- Subtle background image -->
+      <div class="parallax-window absolute inset-0 opacity-10 pointer-events-none" data-parallax-max="22">
+        <div class="parallax-img-container">
+          <img class="w-full h-full object-cover" style="filter: brightness(0.4) saturate(0.6);"
+            src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=2200&auto=format&fit=crop&q=70"
+            alt="Wind energy background" />
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto relative z-10">
+        <div class="reveal mb-16 max-w-xl">
+          <p class="section-label mb-4">Products Ecosystem</p>
+          <h2 class="font-heading text-[clamp(2.4rem,5vw,4.5rem)] text-white leading-none">Climate Systems,<br>Unified
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article class="card-dark p-8 flex flex-col justify-between h-[280px] reveal">
+            <div>
+              <p class="text-xs font-mono font-bold tracking-widest mb-4" style="color:var(--blue);">01</p>
+              <h3 class="text-2xl font-bold tracking-tight text-white">DMMRV</h3>
+            </div>
+            <p class="text-white/65 text-sm font-light leading-relaxed">Digital measurement, monitoring, reporting and
+              verification platform.</p>
+          </article>
+          <article class="card-dark p-8 flex flex-col justify-between h-[280px] reveal" style="transition-delay:100ms;">
+            <div>
+              <p class="text-xs font-mono font-bold tracking-widest mb-4" style="color:var(--green);">02</p>
+              <h3 class="text-2xl font-bold tracking-tight text-white">EarthDoc</h3>
+            </div>
+            <p class="text-white/65 text-sm font-light leading-relaxed">Climate documentation and sustainability
+              reporting ecosystem.</p>
+          </article>
+          <article class="card-dark p-8 flex flex-col justify-between h-[280px] reveal" style="transition-delay:200ms;">
+            <div>
+              <p class="text-xs font-mono font-bold tracking-widest mb-4" style="color:var(--blue);">03</p>
+              <h3 class="text-2xl font-bold tracking-tight text-white">EarthGPT</h3>
+            </div>
+            <p class="text-white/65 text-sm font-light leading-relaxed">AI-powered sustainability intelligence
+              assistant.</p>
+          </article>
+          <article class="card-dark p-8 flex flex-col justify-between h-[280px] reveal" style="transition-delay:300ms;">
+            <div>
+              <p class="text-xs font-mono font-bold tracking-widest mb-4" style="color:var(--green);">04</p>
+              <h3 class="text-2xl font-bold tracking-tight text-white">Nambi</h3>
+            </div>
+            <p class="text-white/65 text-sm font-light leading-relaxed">Smart climate and carbon analytics engine.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         DMMRV
+    ═══════════════════════════════════════════ -->
+    <section id="dmmrv" class="light-section py-32 px-6 md:px-12">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-5 reveal">
+            <p class="section-label-blue mb-4">Electrolite Platform</p>
+            <h2 class="font-heading text-[clamp(2.3rem,5.5vw,4.6rem)] leading-[0.95]" style="color:var(--navy);">Digital
+              MRV<br>Reimagined</h2>
+            <p class="mt-6 text-lg font-light leading-relaxed" style="color:var(--muted);">Our patented Electrolite
+              infrastructure transforms emission data into real-time climate intelligence with automated reporting,
+              verification-ready records, and enterprise dashboards for measurable sustainability action.</p>
+          </div>
+
+          <div class="lg:col-span-7 reveal" style="transition-delay:120ms;">
+            <div class="grid grid-cols-2 gap-4">
+              <img class="w-full h-52 object-cover rounded-2xl"
+                src="https://images.unsplash.com/photo-1611365892117-00ac5ef43c90?w=800&auto=format&fit=crop&q=80"
+                alt="Solar energy monitoring" />
+              <img class="w-full h-52 object-cover rounded-2xl"
+                src="https://images.unsplash.com/photo-1548337138-e87d889cc369?w=800&auto=format&fit=crop&q=80"
+                alt="Wind energy farm aerial" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Process steps -->
+        <div class="mt-20 reveal border rounded-3xl p-8 md:p-12"
+          style="border-color:var(--border); background:#FAFBFC;">
+          <div class="grid md:grid-cols-4 gap-8">
+            <div class="space-y-3">
+              <span class="step-pill-blue">Step 01</span>
+              <h3 class="text-xl font-bold pt-2" style="color:var(--navy);">Measure</h3>
+              <p class="text-sm font-light" style="color:var(--muted);">Capture emission baselines across operations.
+              </p>
+            </div>
+            <div class="space-y-3">
+              <span class="step-pill-green">Step 02</span>
+              <h3 class="text-xl font-bold pt-2" style="color:var(--navy);">Monitor</h3>
+              <p class="text-sm font-light" style="color:var(--muted);">Track dynamic changes with continuous telemetry.
+              </p>
+            </div>
+            <div class="space-y-3">
+              <span class="step-pill-blue">Step 03</span>
+              <h3 class="text-xl font-bold pt-2" style="color:var(--navy);">Report</h3>
+              <p class="text-sm font-light" style="color:var(--muted);">Generate standards-ready disclosures
+                automatically.</p>
+            </div>
+            <div class="space-y-3">
+              <span class="step-pill-green">Step 04</span>
+              <h3 class="text-xl font-bold pt-2" style="color:var(--navy);">Validate</h3>
+              <p class="text-sm font-light" style="color:var(--muted);">Enable trusted verification and carbon market
+                eligibility.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         CARBON EXCHANGE
+    ═══════════════════════════════════════════ -->
+    <section id="exchange" class="navy-section py-32 px-6 md:px-12 relative overflow-hidden">
+      <div class="parallax-window absolute inset-0 opacity-10 pointer-events-none" data-parallax-max="20">
+        <div class="parallax-img-container">
+          <img class="w-full h-full object-cover" style="filter:brightness(0.3);"
+            src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=2200&auto=format&fit=crop&q=70"
+            alt="EV cars sustainable energy" />
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto relative z-10">
+        <div class="grid lg:grid-cols-12 gap-12 items-center mb-16">
+          <div class="lg:col-span-6 reveal">
+            <p class="section-label mb-4">Carbon Trading Exchange</p>
+            <h2 class="font-heading text-[clamp(2.4rem,5.5vw,4.6rem)] text-white leading-none">Trade Verified<br>Carbon
+              Assets</h2>
+          </div>
+          <div class="lg:col-span-6 reveal text-white/70 text-lg font-light leading-relaxed pt-4"
+            style="transition-delay:100ms;">
+            Access trusted carbon certificates in a secure sustainability economy built for verified markets,
+            blockchain-grade confidence, and transparent value exchange.
+          </div>
+        </div>
+
+        <!-- Ticker -->
+        <div class="reveal rounded-2xl overflow-hidden py-4 px-6 mb-12 border border-white/15"
+          style="background:rgba(255,255,255,0.06);">
+          <div class="w-full overflow-hidden flex">
+            <div class="ticker-track text-sm font-mono tracking-wider text-white/75 space-x-10">
+              <span>CARBON INDEX +4.2%</span>
+              <span style="color:var(--green);">|</span>
+              <span>VERIFIED CREDITS 1.2M</span>
+              <span style="color:#93C5FD;">|</span>
+              <span>ACTIVE ENTERPRISES 420+</span>
+              <span style="color:var(--green);">|</span>
+              <span>SETTLEMENT CONFIDENCE 98.7%</span>
+              <span style="color:#93C5FD;">|</span>
+              <span>MARKET LATENCY 220ms</span>
+              &nbsp;&nbsp;&nbsp;&nbsp;
+              <span>CARBON INDEX +4.2%</span>
+              <span style="color:var(--green);">|</span>
+              <span>VERIFIED CREDITS 1.2M</span>
+              <span style="color:#93C5FD;">|</span>
+              <span>ACTIVE ENTERPRISES 420+</span>
+              <span style="color:var(--green);">|</span>
+              <span>SETTLEMENT CONFIDENCE 98.7%</span>
+              <span style="color:#93C5FD;">|</span>
+              <span>MARKET LATENCY 220ms</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Counters -->
+        <div class="reveal grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="card-dark p-6 text-center">
+            <p class="text-xs uppercase tracking-wider text-white/50 font-medium">Verified Certificates</p>
+            <p class="text-4xl font-bold mt-3 count" style="color:#93C5FD;" data-target="1200000">0</p>
+          </div>
+          <div class="card-dark p-6 text-center">
+            <p class="text-xs uppercase tracking-wider text-white/50 font-medium">Market Participation</p>
+            <p class="text-4xl font-bold mt-3 count" style="color:var(--green);" data-target="420">0</p>
+          </div>
+          <div class="card-dark p-6 text-center">
+            <p class="text-xs uppercase tracking-wider text-white/50 font-medium">Trust Index</p>
+            <p class="text-4xl font-bold mt-3 text-white">98%</p>
+          </div>
+          <div class="card-dark p-6 text-center">
+            <p class="text-xs uppercase tracking-wider text-white/50 font-medium">Settlement</p>
+            <p class="text-4xl font-bold mt-3" style="color:var(--green);">Real-time</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         GHG ADVISORY
+    ═══════════════════════════════════════════ -->
+    <section id="advisory" class="light-section py-32 px-6 md:px-12">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6 space-y-8 reveal">
+            <div>
+              <p class="section-label-blue mb-4">GHG Advisory</p>
+              <h2 class="font-heading text-[clamp(2.2rem,5vw,4.3rem)] leading-none" style="color:var(--navy);">Strategic
+                Guidance<br>for Climate<br>Governance</h2>
+            </div>
+            <p class="text-lg font-light leading-relaxed" style="color:var(--muted);">From ESG strategy to compliance
+              architecture, we design enterprise advisory models that align climate mitigation objectives with
+              measurable business outcomes.</p>
+
+            <!-- EV image -->
+            <div class="h-64 rounded-2xl overflow-hidden hidden lg:block">
+              <img class="w-full h-full object-cover"
+                src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=1200&auto=format&fit=crop&q=80"
+                alt="Electric vehicles sustainable transport" />
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 grid sm:grid-cols-2 gap-5 reveal" style="transition-delay:120ms;">
+            <div class="card-light p-7 space-y-4">
+              <div class="icon-circle-blue">C</div>
+              <h3 class="text-lg font-bold" style="color:var(--navy);">Compliance</h3>
+              <p class="text-sm font-light" style="color:var(--muted);">Regulatory alignment across global frameworks.
+              </p>
+            </div>
+            <div class="card-light p-7 space-y-4">
+              <div class="icon-circle-green">E</div>
+              <h3 class="text-lg font-bold" style="color:var(--navy);">ESG Strategy</h3>
+              <p class="text-sm font-light" style="color:var(--muted);">Board-level sustainability roadmap design.</p>
+            </div>
+            <div class="card-light p-7 space-y-4">
+              <div class="icon-circle-blue">S</div>
+              <h3 class="text-lg font-bold" style="color:var(--navy);">Sustainability Audits</h3>
+              <p class="text-sm font-light" style="color:var(--muted);">Gap detection and performance optimization.</p>
+            </div>
+            <div class="card-light p-7 space-y-4">
+              <div class="icon-circle-green">M</div>
+              <h3 class="text-lg font-bold" style="color:var(--navy);">Climate Mitigation</h3>
+              <p class="text-sm font-light" style="color:var(--muted);">Actionable decarbonization pathways.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         AI / EARTHGPT
+    ═══════════════════════════════════════════ -->
+    <section id="intelligence" class="dark-section py-32 px-6 md:px-12 relative overflow-hidden">
+      <div class="parallax-window absolute inset-0 opacity-10 pointer-events-none" data-parallax-max="18">
+        <div class="parallax-img-container">
+          <img class="w-full h-full object-cover" style="filter:brightness(0.3);"
+            src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=2200&auto=format&fit=crop&q=70"
+            alt="Wind turbines sunset" />
+        </div>
+      </div>
+      <div class="max-w-7xl mx-auto relative z-10">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-5 reveal">
+            <p class="section-label mb-4">Sustainability Intelligence</p>
+            <h2 class="font-heading text-[clamp(2.4rem,5.5vw,4.6rem)] text-white leading-tight">AI-Powered<br>Climate
+              Intelligence</h2>
+            <p class="text-white/70 mt-6 text-lg font-light leading-relaxed">Deploy predictive analytics, emissions
+              forecasting, and executive-grade reporting to transform sustainability decisions from reactive to
+              intelligent.</p>
+          </div>
+
+          <div class="lg:col-span-7 reveal border rounded-3xl p-8 shadow-2xl relative overflow-hidden"
+            style="background:rgba(255,255,255,0.05); border-color:rgba(255,255,255,0.10); transition-delay:120ms;">
+            <div class="grid grid-cols-2 gap-5 mb-7">
+              <div class="rounded-xl p-4" style="background:rgba(0,0,0,0.35); border:1px solid rgba(255,255,255,0.06);">
+                <p class="text-xs uppercase text-white/55 tracking-wider font-medium">Forecast Accuracy</p>
+                <p class="text-2xl font-bold mt-2" style="color:#93C5FD;">97.3%</p>
+              </div>
+              <div class="rounded-xl p-4" style="background:rgba(0,0,0,0.35); border:1px solid rgba(255,255,255,0.06);">
+                <p class="text-xs uppercase text-white/55 tracking-wider font-medium">Live Signals</p>
+                <p class="text-2xl font-bold mt-2" style="color:var(--green);">6.8K/s</p>
+              </div>
+              <div class="rounded-xl p-4" style="background:rgba(0,0,0,0.35); border:1px solid rgba(255,255,255,0.06);">
+                <p class="text-xs uppercase text-white/55 tracking-wider font-medium">Enterprise Reports</p>
+                <p class="text-2xl font-bold mt-2 text-white">Automated</p>
+              </div>
+              <div class="rounded-xl p-4" style="background:rgba(0,0,0,0.35); border:1px solid rgba(255,255,255,0.06);">
+                <p class="text-xs uppercase text-white/55 tracking-wider font-medium">Decision Velocity</p>
+                <p class="text-2xl font-bold mt-2" style="color:var(--green);">+42%</p>
+              </div>
+            </div>
+            <div class="h-44 rounded-xl relative overflow-hidden flex items-center justify-center"
+              style="background:rgba(0,0,0,0.50); border:1px solid rgba(255,255,255,0.08);">
+              <svg viewBox="0 0 400 200" class="absolute inset-0 w-full h-full object-cover opacity-90">
+                <path d="M0 150 C50 120, 90 140, 140 95 C190 50, 240 140, 290 90 C330 50, 360 80, 400 30" fill="none"
+                  stroke="#2B6CB0" stroke-width="2.5" />
+                <path d="M0 165 C50 155, 90 130, 140 115 C200 95, 230 145, 290 120 C330 102, 360 130, 400 105"
+                  fill="none" stroke="#22C55E" stroke-width="1.5" stroke-dasharray="4 4" />
+              </svg>
+              <div class="absolute w-20 h-20 rounded-full border border-white/10 animate-spin [animation-duration:15s]">
+              </div>
+              <div class="h-3 w-3 bg-white rounded-full" style="box-shadow:0 0 12px #fff;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         TESTIMONIALS
+    ═══════════════════════════════════════════ -->
+    <section id="testimonials" class="light-section py-32 px-6 md:px-12">
+      <div class="max-w-7xl mx-auto">
+        <!-- Wide image banner — solar/EV -->
+        <div class="reveal h-64 rounded-3xl overflow-hidden mb-16 parallax-window">
+          <div class="parallax-img-container">
+            <img class="w-full h-full object-cover"
+              src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=1800&auto=format&fit=crop&q=80"
+              alt="Electric vehicles and sustainable future" />
+          </div>
+        </div>
+
+        <div class="reveal mb-12">
+          <p class="section-label-blue mb-3">Testimonials</p>
+          <h2 class="font-heading text-[clamp(2.4rem,5vw,4.3rem)]" style="color:var(--navy);">Partner Voices</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+          <article class="testimonial-card reveal">
+            <p class="text-xl italic font-light leading-relaxed" style="color:#475569;">"Continuum Research has been
+              transformative to our sustainability operations. Their EV and carbon market expertise gave us accelerated
+              progress, stronger compliance confidence, and operational clarity."</p>
+            <div class="mt-8 pt-6 border-t" style="border-color:var(--border);">
+              <p class="text-base font-bold" style="color:var(--navy);">Aneesh Chandran</p>
+              <p class="text-xs uppercase tracking-wider font-medium mt-1" style="color:var(--muted);">Octosignals</p>
+            </div>
+          </article>
+          <article class="testimonial-card reveal" style="transition-delay:150ms;">
+            <p class="text-xl italic font-light leading-relaxed" style="color:#475569;">"The team's climate intelligence
+              stack combines strategic advisory with robust digital infrastructure, enabling enterprise-grade reporting
+              and measurable carbon mitigation outcomes."</p>
+            <div class="mt-8 pt-6 border-t" style="border-color:var(--border);">
+              <p class="text-base font-bold" style="color:var(--navy);">Sustainability Leadership Team</p>
+              <p class="text-xs uppercase tracking-wider font-medium mt-1" style="color:var(--muted);">Regional Energy
+                Partner</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         NEWS / PROJECTS
+    ═══════════════════════════════════════════ -->
+    <section id="news" class="dark-section py-32 px-6 md:px-12 relative overflow-hidden">
+      <div class="parallax-window absolute inset-0 opacity-10 pointer-events-none" data-parallax-max="16">
+        <div class="parallax-img-container">
+          <img class="w-full h-full object-cover" style="filter:brightness(0.3);"
+            src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=2200&auto=format&fit=crop&q=70"
+            alt="Solar panels background" />
+        </div>
+      </div>
+      <div class="max-w-7xl mx-auto relative z-10">
+        <div class="reveal mb-16">
+          <p class="section-label mb-4">News / Insights</p>
+          <h2 class="font-heading text-white text-[clamp(2.4rem,5vw,4.3rem)]">Latest Intelligence</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-7">
+          <article class="card-dark overflow-hidden group reveal">
+            <div class="h-52 overflow-hidden">
+              <img class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                src="https://images.pexels.com/photos/1108572/pexels-photo-1108572.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                alt="Local Stakeholder Consultation" />
+            </div>
+            <div class="p-6 space-y-2">
+              <p class="text-xs font-mono font-semibold" style="color:var(--blue);">May 14, 2020</p>
+              <h3 class="text-lg font-bold text-white group-hover:text-green-400 transition">Local Stakeholder
+                Consultation</h3>
+            </div>
+          </article>
+          <article class="card-dark overflow-hidden group reveal" style="transition-delay:100ms;">
+            <div class="h-52 overflow-hidden">
+              <img class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=1200&auto=format&fit=crop&q=80"
+                alt="Wind Energy Project" />
+            </div>
+            <div class="p-6 space-y-2">
+              <p class="text-xs font-mono font-semibold" style="color:var(--green);">May 14, 2020</p>
+              <h3 class="text-lg font-bold text-white group-hover:text-green-400 transition">Wind Energy Research Update
+              </h3>
+            </div>
+          </article>
+          <article class="card-dark overflow-hidden group reveal" style="transition-delay:200ms;">
+            <div class="h-52 overflow-hidden">
+              <img class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=1200&auto=format&fit=crop&q=80"
+                alt="EV Sustainability Insights" />
+            </div>
+            <div class="p-6 space-y-2">
+              <p class="text-xs font-mono font-semibold" style="color:var(--blue);">Research Update</p>
+              <h3 class="text-lg font-bold text-white group-hover:text-green-400 transition">EV Sustainability Insights
+              </h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         CONTACT
+    ═══════════════════════════════════════════ -->
+    <section id="contact" class="tinted-section py-32 px-6 md:px-12 relative overflow-hidden">
+      <!-- Background solar image very faint -->
+      <div class="absolute inset-0 opacity-5 pointer-events-none">
+        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1800&auto=format&fit=crop&q=60"
+          class="w-full h-full object-cover" alt="" />
+      </div>
+
+      <div class="max-w-4xl mx-auto text-center relative z-10 space-y-8 reveal">
+        <p class="section-label-blue">Contact</p>
+        <h2 class="font-heading text-[clamp(2.5rem,6vw,5.2rem)] leading-none" style="color:var(--navy);">Build The
+          Future<br>of Sustainability</h2>
+
+        <div class="pt-6 flex flex-wrap justify-center gap-4">
+          <a href="mailto:contact@continuumresearch.com" class="btn-navy">Start a Project</a>
+          <a href="tel:+919353022992" class="btn-outline">Contact Team</a>
+        </div>
+
+        <div class="w-20 h-px mx-auto my-6" style="background:var(--border);"></div>
+
+        <div class="flex flex-wrap justify-center items-center gap-6 text-sm font-medium" style="color:var(--muted);">
+          <a href="mailto:contact@continuumresearch.com" class="hover:text-navy transition"
+            style="--hover:var(--navy);">contact@continuumresearch.com</a>
+          <span style="color:var(--border);">|</span>
+          <a href="tel:+919353022992" class="transition" style="color:var(--muted);">+91 9353 022 992</a>
+          <span style="color:var(--border);">|</span>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="transition"
+            style="color:var(--blue);">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="px-6 md:px-12 pb-10 pt-6">
+    <div class="max-w-7xl mx-auto border rounded-3xl p-8 md:p-12"
+      style="background:rgba(255,255,255,0.04); border-color:rgba(255,255,255,0.10);">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-3">
+          <a href="#home" class="bg-white/95 px-4 py-2 rounded-xl inline-block">
+            <img src="https://continuumrsearch.com/wp-content/uploads/2021/09/Original-on-Transparent.png"
+              alt="Continuum" class="h-6 w-auto object-contain" loading="lazy" />
+          </a>
+          <p class="text-white/50 text-xs mt-3 font-light leading-relaxed">Creating shared value together.</p>
+        </div>
+        <nav class="lg:col-span-5 flex flex-wrap gap-6 text-white/60 text-sm font-medium">
+          <a href="#about" class="hover:text-white transition">About</a>
+          <a href="#products" class="hover:text-white transition">Products</a>
+          <a href="#exchange" class="hover:text-white transition">Carbon Exchange</a>
+          <a href="#advisory" class="hover:text-white transition">Advisory</a>
+          <a href="#contact" class="hover:text-white transition">Contact</a>
+        </nav>
+        <div class="lg:col-span-4 lg:text-right text-white/40 text-xs font-mono tracking-wider">
+          &copy; <span id="year"></span> Continuum Research &amp; Development Pvt Ltd.<br>All Rights Reserved.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const { animate, motionValue } = Motion;
+    const FADE_MS = 600;
+    const FADE_OUT_LEAD = 0.6;
+
+    class FadingVideo {
+      constructor(video) {
+        this.video = video;
+        this.isFading = false;
+        this.isSwitching = false;
+        this.currentOpacity = 0;
+        this.ready = false;
+        this.rafId = null;
+        this.video.muted = true;
+        this.video.playsInline = true;
+        this.video.autoplay = true;
+        this.video.preload = 'auto';
+        this.video.removeAttribute('loop');
+        const rate = Number(this.video.dataset.rate || 0.86);
+        this.video.playbackRate = Number.isFinite(rate) ? rate : 0.86;
+        this.video.__fader = this;
+        this.bind();
+      }
+      bind() {
+        this.video.addEventListener('loadeddata', () => {
+          this.ready = true;
+          this.fadeTo(1, FADE_MS);
+          this.video.play().catch(() => { });
+        });
+        this.video.addEventListener('timeupdate', () => {
+          if (!this.ready || this.isFading || !Number.isFinite(this.video.duration) || this.video.duration <= 0) return;
+          const remaining = this.video.duration - this.video.currentTime;
+          if (remaining <= FADE_OUT_LEAD) {
+            this.isFading = true;
+            this.fadeTo(0, FADE_MS, () => {
+              this.video.currentTime = 0;
+              this.video.play().catch(() => { });
+              this.fadeTo(1, FADE_MS, () => { this.isFading = false; });
+            });
+          }
+        });
+        this.video.addEventListener('ended', () => {
+          if (this.isFading) return;
+          this.isFading = true;
+          this.fadeTo(0, FADE_MS, () => {
+            this.video.currentTime = 0;
+            this.video.play().catch(() => { });
+            this.fadeTo(1, FADE_MS, () => { this.isFading = false; });
+          });
+        });
+      }
+      fadeTo(target, duration, done) {
+        const from = this.currentOpacity;
+        const to = Math.max(0, Math.min(1, target));
+        const start = performance.now();
+        const step = (now) => {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          this.currentOpacity = from + (to - from) * eased;
+          this.video.style.opacity = this.currentOpacity.toFixed(3);
+          if (t < 1) { this.rafId = requestAnimationFrame(step); }
+          else if (done) { done(); }
+        };
+        if (this.rafId) cancelAnimationFrame(this.rafId);
+        this.rafId = requestAnimationFrame(step);
+      }
+    }
+
+    const lazyVideoObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const video = entry.target;
+        if (!video.src) { video.src = video.dataset.src; video.load(); }
+        new FadingVideo(video);
+        obs.unobserve(video);
+      });
+    }, { rootMargin: '300px 0px' });
+
+    document.querySelectorAll('.fading-video').forEach((v) => lazyVideoObserver.observe(v));
+
+    // Hero caption rotator
+    const heroCaptionTitle = document.getElementById('heroCaptionTitle');
+    const heroCaptionText = document.getElementById('heroCaptionText');
+    const heroCaptions = [
+      { title: 'GHG Mitigation and Sustainability', text: 'Reduce your carbon footprint and increase sustainability in order to mitigate climate impact.' },
+      { title: 'Climate Intelligence Platform', text: 'Empowering businesses committed toward carbon neutrality through advanced climate intelligence and digital MRV infrastructure.' }
+    ];
+    let captionIdx = 0;
+    function renderCaption(i) {
+      if (!heroCaptionTitle || !heroCaptionText) return;
+      heroCaptionTitle.style.opacity = '0'; heroCaptionText.style.opacity = '0';
+      setTimeout(() => {
+        heroCaptionTitle.textContent = heroCaptions[i].title;
+        heroCaptionText.textContent = heroCaptions[i].text;
+        heroCaptionTitle.style.opacity = '1'; heroCaptionText.style.opacity = '1';
+      }, 220);
+    }
+    setInterval(() => { captionIdx = (captionIdx + 1) % heroCaptions.length; renderCaption(captionIdx); }, 5200);
+
+    // Scroll reveals
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); revealObserver.unobserve(entry.target); }
+      });
+    }, { threshold: 0.10 });
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // Parallax
+    const parallaxWindows = [...document.querySelectorAll('.parallax-window')];
+    let parallaxRaf = null;
+    function runParallax() {
+      const vh = window.innerHeight;
+      parallaxWindows.forEach((win) => {
+        const inner = win.querySelector('.parallax-img-container');
+        if (!inner) return;
+        const rect = win.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > vh) return;
+        const progress = (vh - rect.top) / (vh + rect.height);
+        const centered = (progress - 0.5) * 2;
+        const max = Number(win.dataset.parallaxMax || 34);
+        inner.style.setProperty('--parallax-y', `${Math.max(-max, Math.min(max, centered * max)).toFixed(2)}px`);
+      });
+    }
+    function scheduleParallax() {
+      if (parallaxRaf) return;
+      parallaxRaf = requestAnimationFrame(() => { runParallax(); parallaxRaf = null; });
+    }
+    window.addEventListener('scroll', scheduleParallax, { passive: true });
+    window.addEventListener('resize', scheduleParallax, { passive: true });
+    window.addEventListener('load', () => { runParallax(); setTimeout(runParallax, 120); });
+
+    // Float animation
+    const floatCards = [...document.querySelectorAll('[data-float]')];
+    let floatStart;
+    function animateFloat(ts) {
+      if (!floatStart) floatStart = ts;
+      const t = (ts - floatStart) / 1000;
+      floatCards.forEach((card, i) => {
+        const amp = Number(card.dataset.float || 12);
+        const y = Math.sin(t * (0.4 + i * 0.05)) * amp;
+        const x = Math.cos(t * (0.3 + i * 0.04)) * (amp * 0.2);
+        card.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      });
+      requestAnimationFrame(animateFloat);
+    }
+    requestAnimationFrame(animateFloat);
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn?.addEventListener('click', () => {
+      const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!expanded));
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu?.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => { mobileMenu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded', 'false'); });
+    });
+
+    // Counters
+    const counts = document.querySelectorAll('.count[data-target]');
+    const countObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = Number(el.dataset.target || 0);
+        const mv = motionValue(0);
+        mv.on('change', (latest) => {
+          el.textContent = target >= 1000000 ? `${(latest / 1000000).toFixed(1)}M+` : `${Math.round(latest)}+`;
+        });
+        animate(mv, target, { duration: 2.5, ease: 'easeOut' });
+        obs.unobserve(el);
+      });
+    }, { threshold: 0.3 });
+    counts.forEach((el) => countObserver.observe(el));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+
+</html>
